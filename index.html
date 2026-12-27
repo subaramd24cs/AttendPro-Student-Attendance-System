@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AttendPro - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen hidden">
+    <div class="login-card">
+      <div class="brand-block"><div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div><h1>AttendPro</h1><p>Student Attendance Management</p></div>
+      <div id="authTabs" class="auth-tabs"><button class="active" data-auth="login">Sign In</button><button data-auth="register">Register</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>Email address<input type="email" name="email" value="admin@attendpro.demo" required></label>
+        <label>Password<div class="password-field"><input type="password" name="password" value="admin123" required><i class="fa-solid fa-eye"></i></div></label>
+        <div class="form-row"><label class="check"><input type="checkbox"> Remember me</label><button type="button" class="link-btn" id="forgotBtn">Forgot password?</button></div>
+        <button class="btn primary full" type="submit">Sign In</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label>Full name<input name="name" required></label><label>Email<input type="email" name="email" required></label>
+        <label>Role<select name="role"><option>Admin</option><option>Teacher</option></select></label>
+        <label>Password<input type="password" name="password" minlength="6" required></label>
+        <button class="btn primary full" type="submit">Create Account</button>
+      </form>
+      <p class="demo-note">Demo: admin@attendpro.demo / admin123</p>
+    </div>
+  </div>
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand"><div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div><span>AttendPro</span></div>
+      <nav id="mainNav"></nav>
+      <div class="sidebar-footer"><button id="logoutBtn" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button></div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn"><i class="fa-solid fa-bars"></i></button>
+        <div class="global-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch" placeholder="Search students, classes..."><div id="searchResults" class="search-results hidden"></div></div>
+        <div class="top-actions"><button id="themeBtn" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button><button id="notificationBtn" class="icon-btn notification-btn"><i class="fa-solid fa-bell"></i><span id="notificationBadge" class="badge">3</span></button><button class="profile-chip" id="profileBtn"><div class="avatar">A</div><span id="topUserName">Admin</span><i class="fa-solid fa-chevron-down"></i></button></div>
+        <div id="notificationsPanel" class="popover hidden"></div>
+      </header>
+      <main class="content">
+        <div class="page-heading"><div><p class="eyebrow">Overview</p><h1>Good morning, <span id="greetingName">Admin</span></h1><p id="todayDate"></p></div><button class="btn primary" id="quickAttendance"><i class="fa-solid fa-clipboard-check"></i> Take Attendance</button></div>
+        <div id="dashboardStats" class="stats-grid"></div>
+        <section class="dashboard-grid">
+          <div class="card chart-card"><div class="card-header"><div><h3>Attendance Overview</h3><p>Last 7 days</p></div><select id="overviewRange"><option value="7">7 days</option><option value="30">30 days</option></select></div><canvas id="overviewChart"></canvas></div>
+          <div class="card chart-card"><div class="card-header"><div><h3>Today's Status</h3><p>Student distribution</p></div></div><canvas id="statusChart"></canvas></div>
+          <div class="card chart-card wide"><div class="card-header"><div><h3>Class-wise Attendance</h3><p>Today’s average by class</p></div></div><canvas id="classChart"></canvas></div>
+          <div class="card"><div class="card-header"><div><h3>Recent Activities</h3><p>Latest system updates</p></div></div><div id="recentActivities" class="activity-list"></div></div>
+        </section>
+        <section class="card alerts-card"><div class="card-header"><div><h3>Absenteeism Alerts</h3><p>Students with repeated absence</p></div></div><div id="absenteeAlerts"></div></section>
+      </main>
+    </div>
+  </div>
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="js/app.js"></script><script src="js/auth.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>
